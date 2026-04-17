@@ -1,0 +1,120 @@
+/* RESET */
+* {
+    margin: 0; padding: 0; box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: radial-gradient(circle, #000 40%, #111);
+    color: white;
+    overflow-x: hidden;
+}
+
+/* HEADER */
+.header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 15px 30px; background: linear-gradient(90deg, #000000, #000);
+    box-shadow: 0 0 20px #060400; position: sticky; top: 0; z-index: 1000;
+}
+
+/* Atur container logo agar rapi */
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+/* Atur ukuran gambar logo agar pas di header */
+.logo img {
+    height: 80px; /* Sesuaikan tingginya agar proporsional dengan header */
+    width: auto;   /* Lebar otomatis mengikuti proporsi gambar */
+    object-fit: contain; /* Memastikan gambar tidak gepeng */
+    /* Hapus text-shadow atau color yang sebelumnya ada di .logo teks */
+}
+
+/* LAYOUT */
+.layout { display: flex; }
+
+/* SIDEBAR */
+.sidebar {
+    width: 260px; background: rgba(0,0,0,0.9); padding: 15px;
+    border-right: 2px solid gold; min-height: 100vh;
+}
+.sidebar h3 { color: gold; text-align: center; margin-bottom: 15px; }
+.menu button {
+    width: 100%; padding: 10px; margin: 5px 0; background: #111;
+    color: white; border: 1px solid gold; border-radius: 5px; cursor: pointer; transition: 0.3s;
+}
+.menu button:hover { background: gold; color: black; transform: translateX(5px); }
+.daftar {
+    width: 100%; padding: 12px; margin-top: 15px; background: linear-gradient(gold, orange);
+    border: none; font-weight: bold; cursor: pointer; border-radius: 5px;
+}
+
+
+.content { flex: 1; padding: 20px; overflow: hidden; }
+.slider-container {
+    width: 100%; height: 700px; border-radius: 15px;
+    overflow: hidden; position: relative; border: 2px solid #333;
+}
+.slider-wrapper { display: flex; width: 100%; height: 100%; transition: transform 0.4s ease-out; }
+.slide { min-width: 100%; height: 100%; }
+.slide img { width: 100%; height: 100%; object-fit: cover; }
+
+.prev-btn, .next-btn {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    background: rgba(0,0,0,0.5); color: white; border: none;
+    padding: 15px; cursor: pointer; font-size: 20px; z-index: 10;
+}
+.next-btn { right: 0; }
+
+/* GAMES & BANK */
+.games { display: flex; gap: 15px; margin-top: 20px; }
+.game-card {
+    flex: 1; padding: 40px 10px; text-align: center; border-radius: 15px;
+    background: linear-gradient(45deg, gold, orange); color: black; font-weight: bold; cursor: pointer;
+}
+.bank-container-gambar {
+    display: flex; gap: 10px; margin-top: 15px; padding: 15px; background: rgba(0,0,0,0.5);
+    border-radius: 10px; justify-content: center; flex-wrap: wrap;
+}
+.bank-container-gambar img { width: 150px; height: 60px; object-fit: contain; background: white; padding: 5px; border-radius: 5px; }
+
+/* MARQUEE */
+.bottom-box { width: 100%; background: #000; border: 2px solid #b38728; padding: 12px 0; overflow: hidden; margin-top: 20px; }
+.bottom-text {
+    display: inline-block; white-space: nowrap; color: #FFD700; font-weight: bold;
+    animation: scrollReal 15s linear infinite;
+}
+@keyframes scrollReal { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+
+/* CHAT AVATAR & WINDOW */
+.chat-avatar { position: fixed; bottom: 40px; right: 40px; z-index: 2000; cursor: pointer; }
+.video-circle { width: 130px; height: 130px; border-radius: 60%; object-fit: cover; border: 2px solid gold; }
+.chat-badge { position: absolute; top: 0; right: 0; background: rgb(0, 188, 251); font-size: 10px; padding: 2px 5px; border-radius: 5px; }
+
+.chat-window {
+    display: none; position: fixed; bottom: 110px; right: 20px; width: 300px;
+    background: #222; border-radius: 15px; overflow: hidden; z-index: 2001; box-shadow: 0 5px 25px rgba(0,0,0,0.5);
+}
+.chat-header { position: relative; }
+.header-img { width: 100%; height: 150px; object-fit: cover; }
+.close-chat { position: absolute; top: 10px; right: 20px; font-size: 24px; cursor: pointer; }
+.chat-body { padding: 40px; text-align: center;}
+.btn-download, .btn-small { background: gold; color: black; text-decoration: none; font-weight: bold; border-radius: 10px; display: block; margin: 10px 0; padding: 8px; }
+.btn-group { display: flex; gap: 5px; }
+.chat-footer { display: flex; background: #333; padding: 10px; }
+.chat-footer input { flex: 1; background: transparent; border: none; color: white; outline: none; }
+.send-btn { background: gold; border: none; padding: 5px 10px; cursor: pointer; }
+
+/* COINS / HEARTS */
+.coins { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 99; }
+.coin { position: absolute; top: -50px; font-size: 20px; animation: fall linear infinite; }
+@keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+
+@media (max-width: 768px) {
+    .layout { flex-direction: column; }
+    .sidebar { width: 100%; min-height: auto; border-right: none; border-bottom: 2px solid gold; }
+    .slider-container { height: 100px; }
+    .games { flex-direction: column; }
+}
