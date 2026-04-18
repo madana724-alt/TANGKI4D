@@ -1,4 +1,4 @@
-/* RESET */
+/* RESET & BASE */
 * {
     margin: 0; padding: 0; box-sizing: border-box;
     font-family: 'Poppins', sans-serif;
@@ -13,108 +13,158 @@ body {
 /* HEADER */
 .header {
     display: flex; justify-content: space-between; align-items: center;
-    padding: 15px 30px; background: linear-gradient(90deg, #000000, #000);
-    box-shadow: 0 0 20px #060400; position: sticky; top: 0; z-index: 1000;
+    padding: 10px 30px; background: #000;
+    box-shadow: 0 0 20px #000; position: sticky; top: 0; z-index: 1000;
+    border-bottom: 1px solid #333;
 }
 
-/* Atur container logo agar rapi */
-.logo {
-    display: flex;
-    align-items: center;
-}
-
-/* Atur ukuran gambar logo agar pas di header */
 .logo img {
-    height: 80px; /* Sesuaikan tingginya agar proporsional dengan header */
-    width: auto;   /* Lebar otomatis mengikuti proporsi gambar */
-    object-fit: contain; /* Memastikan gambar tidak gepeng */
-    /* Hapus text-shadow atau color yang sebelumnya ada di .logo teks */
+    height: 60px; width: auto; object-fit: contain;
 }
 
-/* LAYOUT */
-.layout { display: flex; }
+/* LAYOUT STRUCTURE */
+.layout { display: flex; min-height: 100vh; }
 
-/* SIDEBAR */
+/* SIDEBAR (Desktop) */
 .sidebar {
-    width: 260px; background: rgba(0,0,0,0.9); padding: 15px;
-    border-right: 2px solid gold; min-height: 100vh;
+    width: 260px; background: rgba(0,0,0,0.95); padding: 20px;
+    border-right: 2px solid gold;
 }
-.sidebar h3 { color: gold; text-align: center; margin-bottom: 15px; }
+
+.sidebar h3 { color: gold; text-align: center; margin-bottom: 15px; font-size: 1.1rem; }
+
 .menu button {
-    width: 100%; padding: 10px; margin: 5px 0; background: #111;
-    color: white; border: 1px solid gold; border-radius: 5px; cursor: pointer; transition: 0.3s;
+    width: 100%; padding: 12px; margin: 5px 0; background: #111;
+    color: white; border: 1px solid gold; border-radius: 8px; 
+    cursor: pointer; transition: 0.3s; font-size: 14px;
 }
+
 .menu button:hover { background: gold; color: black; transform: translateX(5px); }
+
 .daftar {
-    width: 100%; padding: 12px; margin-top: 15px; background: linear-gradient(gold, orange);
-    border: none; font-weight: bold; cursor: pointer; border-radius: 5px;
+    width: 100%; padding: 15px; margin-top: 20px; 
+    background: linear-gradient(180deg, gold, #ff8c00);
+    border: none; font-weight: bold; cursor: pointer; border-radius: 8px;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
 }
 
+/* MAIN CONTENT */
+.content { flex: 1; padding: 20px; }
 
-.content { flex: 1; padding: 20px; overflow: hidden; }
 .slider-container {
-    width: 100%; height: 700px; border-radius: 15px;
+    width: 100%; height: 500px; border-radius: 15px;
     overflow: hidden; position: relative; border: 2px solid #333;
 }
-.slider-wrapper { display: flex; width: 100%; height: 100%; transition: transform 0.4s ease-out; }
+
+.slider-wrapper { display: flex; height: 100%; transition: transform 0.4s ease-out; }
+
 .slide { min-width: 100%; height: 100%; }
+
 .slide img { width: 100%; height: 100%; object-fit: cover; }
 
 .prev-btn, .next-btn {
     position: absolute; top: 50%; transform: translateY(-50%);
-    background: rgba(0,0,0,0.5); color: white; border: none;
-    padding: 15px; cursor: pointer; font-size: 20px; z-index: 10;
+    background: rgba(0,0,0,0.6); color: gold; border: 1px solid gold;
+    padding: 15px; cursor: pointer; font-size: 20px; z-index: 10; border-radius: 50%;
+    margin: 0 10px;
 }
 .next-btn { right: 0; }
 
-/* GAMES & BANK */
-.games { display: flex; gap: 15px; margin-top: 20px; }
+/* GAMES AREA */
+.games { display: flex; gap: 15px; margin-top: 25px; }
+
 .game-card {
-    flex: 1; padding: 40px 10px; text-align: center; border-radius: 15px;
-    background: linear-gradient(45deg, gold, orange); color: black; font-weight: bold; cursor: pointer;
+    flex: 1; padding: 30px 10px; text-align: center; border-radius: 12px;
+    background: linear-gradient(45deg, #ffd700, #ff8c00); 
+    color: black; font-weight: 700; cursor: pointer;
+    transition: 0.3s; box-shadow: 0 5px 15px rgba(0,0,0,0.3);
 }
+
+.game-card:hover { transform: scale(1.05); }
+
+.title-section { color: gold; margin-top: 30px; text-align: center; }
+
 .bank-container-gambar {
-    display: flex; gap: 10px; margin-top: 15px; padding: 15px; background: rgba(0,0,0,0.5);
-    border-radius: 10px; justify-content: center; flex-wrap: wrap;
+    display: flex; gap: 10px; margin-top: 15px; padding: 15px; 
+    background: rgba(255,255,255,0.05); border-radius: 10px; 
+    justify-content: center; flex-wrap: wrap;
 }
-.bank-container-gambar img { width: 150px; height: 60px; object-fit: contain; background: white; padding: 5px; border-radius: 5px; }
+
+.bank-container-gambar img { 
+    width: 120px; height: 50px; object-fit: contain; 
+    background: white; padding: 5px; border-radius: 5px; 
+}
 
 /* MARQUEE */
-.bottom-box { width: 100%; background: #000; border: 2px solid #b38728; padding: 12px 0; overflow: hidden; margin-top: 20px; }
+.bottom-box { 
+    width: 100%; background: #000; border: 1px solid #b38728; 
+    padding: 10px 0; overflow: hidden; margin-top: 30px; border-radius: 5px;
+}
+
 .bottom-text {
     display: inline-block; white-space: nowrap; color: #FFD700; font-weight: bold;
-    animation: scrollReal 15s linear infinite;
+    animation: scrollReal 20s linear infinite;
 }
-@keyframes scrollReal { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
 
-/* CHAT AVATAR & WINDOW */
-.chat-avatar { position: fixed; bottom: 40px; right: 40px; z-index: 2000; cursor: pointer; }
-.video-circle { width: 130px; height: 130px; border-radius: 60%; object-fit: cover; border: 2px solid gold; }
-.chat-badge { position: absolute; top: 0; right: 0; background: rgb(0, 188, 251); font-size: 10px; padding: 2px 5px; border-radius: 5px; }
+@keyframes scrollReal { 
+    0% { transform: translateX(100%); } 
+    100% { transform: translateX(-100%); } 
+}
+
+/* FLOATING CHAT */
+.chat-avatar { position: fixed; bottom: 20px; right: 20px; z-index: 2000; cursor: pointer; }
+
+.video-circle { 
+    width: 100px; height: 100px; border-radius: 50%; 
+    object-fit: cover; border: 3px solid gold; box-shadow: 0 0 15px gold;
+}
+
+.chat-badge { 
+    position: absolute; top: 5px; right: 5px; background: #00bc00; 
+    color: white; font-size: 10px; padding: 3px 8px; border-radius: 10px; font-weight: bold;
+}
 
 .chat-window {
-    display: none; position: fixed; bottom: 110px; right: 20px; width: 300px;
-    background: #222; border-radius: 15px; overflow: hidden; z-index: 2001; box-shadow: 0 5px 25px rgba(0,0,0,0.5);
+    display: none; position: fixed; bottom: 90px; right: 20px; width: 320px;
+    background: #1a1a1a; border-radius: 15px; overflow: hidden; 
+    z-index: 2001; box-shadow: 0 10px 30px rgba(0,0,0,0.8); border: 1px solid #333;
 }
-.chat-header { position: relative; }
-.header-img { width: 100%; height: 150px; object-fit: cover; }
-.close-chat { position: absolute; top: 10px; right: 20px; font-size: 24px; cursor: pointer; }
-.chat-body { padding: 40px; text-align: center;}
-.btn-download, .btn-small { background: gold; color: black; text-decoration: none; font-weight: bold; border-radius: 10px; display: block; margin: 10px 0; padding: 8px; }
-.btn-group { display: flex; gap: 5px; }
-.chat-footer { display: flex; background: #333; padding: 10px; }
-.chat-footer input { flex: 1; background: transparent; border: none; color: white; outline: none; }
-.send-btn { background: gold; border: none; padding: 5px 10px; cursor: pointer; }
 
-/* COINS / HEARTS */
+.header-img { width: 100%; height: 140px; object-fit: cover; }
+.chat-body { padding: 20px; text-align: center; }
+.btn-download { background: gold; color: black; text-decoration: none; font-weight: bold; border-radius: 8px; display: block; padding: 10px; margin-bottom: 10px; }
+.btn-small { flex: 1; background: #333; color: white; text-decoration: none; font-size: 12px; padding: 8px; border-radius: 5px; border: 1px solid gold; }
+.btn-group { display: flex; gap: 10px; }
+
+/* RESPONSIVE BREAKPOINT (HP) */
+@media (max-width: 768px) {
+    .header { padding: 10px; justify-content: center; }
+    .logo img { height: 45px; }
+
+    .layout { flex-direction: column; }
+
+    .sidebar { 
+        width: 100%; border-right: none; border-bottom: 2px solid gold; 
+        padding: 15px;
+    }
+
+    .menu { 
+        display: grid; grid-template-columns: 1fr 1fr; gap: 8px; 
+    }
+
+    .slider-container { height: 200px; } /* Tinggi banner di HP */
+
+    .games { flex-direction: column; }
+    .game-card { padding: 20px; }
+
+    .bank-container-gambar img { width: 80px; height: 35px; }
+
+    .video-circle { width: 70px; height: 70px; }
+    
+    .chat-window { width: 90%; right: 5%; left: 5%; }
+}
+
+/* EFFECTS */
 .coins { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 99; }
 .coin { position: absolute; top: -50px; font-size: 20px; animation: fall linear infinite; }
 @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
-
-
-@media (max-width: 768px) {
-    .layout { flex-direction: column; }
-    .sidebar { width: 100%; min-height: auto; border-right: none; border-bottom: 2px solid gold; }
-    .slider-container { height: 100px; }
-    .games { flex-direction: column; }
-}

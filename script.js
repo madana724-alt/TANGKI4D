@@ -1,22 +1,13 @@
 const slider = document.getElementById('slider');
 const slides = document.querySelectorAll('.slide');
 let currentIndex = 0;
-let isDragging = false;
-let startPos = 0;
-let currentTranslate = 0;
-let prevTranslate = 0;
-let animationID = 0;
 
-// Update posisi slider berdasarkan index
 function setPositionByIndex() {
-    const sliderWidth = slider.parentElement.offsetWidth;
-    currentTranslate = currentIndex * -sliderWidth;
-    prevTranslate = currentTranslate;
+    const width = slider.parentElement.offsetWidth;
     slider.style.transition = 'transform 0.4s ease-out';
-    slider.style.transform = `translateX(${currentTranslate}px)`;
+    slider.style.transform = `translateX(${-currentIndex * width}px)`;
 }
 
-// Tombol Next/Prev
 function moveSlide(direction) {
     currentIndex += direction;
     if (currentIndex >= slides.length) currentIndex = 0;
@@ -24,59 +15,41 @@ function moveSlide(direction) {
     setPositionByIndex();
 }
 
+// Auto Slide setiap 5 detik
+setInterval(() => {
+    moveSlide(1);
+}, 5000);
+
 // Chat Toggle
 function toggleChat() {
     const chatBox = document.getElementById('chat-box');
     chatBox.style.display = (chatBox.style.display === 'block') ? 'none' : 'block';
 }
 
-// Efek Love Jatuh
+// Efek Love Jatuh (Optimasi agar tidak lag)
 function createCoin() {
+    const coinsContainer = document.querySelector(".coins");
+    if(!coinsContainer) return;
+
     const coin = document.createElement("div");
     coin.classList.add("coin");
     coin.innerHTML = "❤️";
     coin.style.left = Math.random() * 100 + "vw";
-    coin.style.animationDuration = (Math.random() * 3 + 2) + "s";
-    const coinsContainer = document.querySelector(".coins");
-    if(coinsContainer) {
-        coinsContainer.appendChild(coin);
-        setTimeout(() => { coin.remove(); }, 5000);
-    }
+    coin.style.animationDuration = (Math.random() * 2 + 3) + "s";
+    
+    coinsContainer.appendChild(coin);
+    setTimeout(() => { coin.remove(); }, 5000);
 }
-setInterval(createCoin, 500);
+setInterval(createCoin, 800);
 
-// Touch & Mouse Dragging Logic
-slides.forEach((slide, index) => {
-    const slideImage = slide.querySelector('img');
-    slideImage.addEventListener('dragstart', (e) => e.preventDefault());
+// Handle resize layar
+window.addEventListener('resize', setPositionByIndex);
 
-    // Touch
-    slide.addEventListener('touchstart', (e) => {
-        currentIndex = index;
-        startPos = e.touches[0].clientX;
-        isDragging = true;
-        slider.style.transition = 'none';
-    });
-
-    slide.addEventListener('touchmove', (e) => {
-        if (!isDragging) return;
-        const currentPos = e.touches[0].clientX;
-        currentTranslate = prevTranslate + currentPos - startPos;
-        slider.style.transform = `translateX(${currentTranslate}px)`;
-    });
-
-    slide.addEventListener('touchend', () => {
-        isDragging = false;
-        const movedBy = currentTranslate - prevTranslate;
-        if (movedBy < -100 && currentIndex < slides.length - 1) currentIndex += 1;
-        if (movedBy > 100 && currentIndex > 0) currentIndex -= 1;
-        setPositionByIndex();
-    });
+// Support Swipe di HP
+let startX = 0;
+slider.addEventListener('touchstart', e => startX = e.touches[0].clientX);
+slider.addEventListener('touchend', e => {
+    let endX = e.changedTouches[0].clientX;
+    if (startX - endX > 50) moveSlide(1);
+    if (startX - endX < -50) moveSlide(-1);
 });
-
-// Auto slide setiap 5 detik
-setInterval(() => {
-    if (!isDragging) moveSlide(1);
-}, 5000);
-
-window.onresize = setPositionByIndex;
